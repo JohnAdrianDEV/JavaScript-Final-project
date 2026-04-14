@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    
+      <label for="">Base:</label>
+      <input
+        type="number"
+        name=""
+        id="baseNum"
+        placeholder="Enter base number"
+      /><br /><br />
+
+      <label for="">Exponent:</label>
+      <input
+        type="number"
+        name=""
+        id="negaExponent"
+        placeholder="Enter exponent"
+      /><br /><br />
+    
+      <button type="submit" onclick="Calculate()">Calculate</button>
+       <p id="output"></p>
+
+    <script>
+      function Calculate() {
+          let baseNum = Number(document.getElementById("baseNum").value);
+          let negaExponent = Number(document.getElementById("negaExponent").value);
+          let output = document.getElementById("output");
+
+          if(negaExponent >= 0){
+             output.innerHTML = "Please enter negative exponent only";
+             return;
+          }
+
+          let positiveExp = -negaExponent;
+          let text = "";
+
+          for(let i = 1; i<= positiveExp; i++){
+            let result = 1;
+
+            for(let j = 1; j<= i; j++){
+                result = result * baseNum;
+            }
+
+            text = text + "The result of 1/" + result + " = " + (1/ result) + "<br>"
+          }
+          output.innerHTML = text;
+      }
+  
+    </script>
+  </body>
+</html>
